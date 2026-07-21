@@ -331,7 +331,7 @@ struct LoginView : View {
             
             
             
-             saveToHistory(nik)
+           //  saveToHistory(nik)
 
              
             
