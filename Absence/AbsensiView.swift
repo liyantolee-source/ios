@@ -64,22 +64,7 @@ struct AbsensiView: View {
             
             
             if(self.apiservices.formType == "ABSEN"){
-                //                HStack {
-                //                    Button(action: {}) {
-                //                        Label("Camera", systemImage: "camera.shutter.button.fill")
-                //                            .font(.headline)
-                //                            .foregroundColor(.white)
-                //                            .padding(.horizontal, 20)
-                //                            .padding(.vertical, 10)
-                //                            .background(Color.indigo)
-                //                            .cornerRadius(8)
-                //                    }
-                //                    Text("Tidak ada file dipilih")
-                //                        .font(.subheadline)
-                //                        .foregroundColor(.gray)
-                //                    Spacer()
-                //                }
-                //                .padding(.horizontal)
+
                 
                 //Button IN OUT
                 HStack(spacing: 20) {
@@ -88,12 +73,6 @@ struct AbsensiView: View {
                         Button(action: {
                             if (self.apiservices.timeIN == "--:--:--") {
                                 print("Absen masuk")
-//                                if (self.selectedItemFile.isEmpty) {
-//                                    self.apiservices.isError = true
-//                                    self.apiservices.responseMessage = "File belum dipilih"
-//                                    self.apiservices.showAlert = true
-//                                    self.apiservices.messageAlert = "File belum dipilih"
-//                                } else {
                                 self.absenMethod = "IN"
                                 self.getWatermark()
                                     if UIImagePickerController.isSourceTypeAvailable(.camera) {
@@ -151,14 +130,7 @@ struct AbsensiView: View {
                                 self.apiservices.messageAlert = "Belum Absen Masuk"
                             } else if (self.apiservices.timeOUT == "--:--:--") {
                                 print("Absen Keluar")
-//                                if (self.selectedItemFile.isEmpty) {
-//                                    self.apiservices.isError = true
-//                                    self.apiservices.responseMessage = "File belum dipilih"
-//                                    self.apiservices.showAlert = true
-//                                    self.apiservices.messageAlert = "File belum dipilih"
-//                                } else {
-//                                    self.absenceonline_insert(method: "OUT")
-//                                }
+
                                 self.absenMethod = "OUT"
                                 self.getWatermark()
                                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
@@ -475,6 +447,7 @@ struct AbsensiView: View {
             }
             .padding()
         }.padding(.top, 20).padding(.bottom, 20)
+        Spacer()
         
         
     }
@@ -692,70 +665,6 @@ struct AttendanceActionView: View {
 struct TombolCutiIzinView: View {
     var body: some View {
         
-    }
-}
-
-struct HistoryRowView: View {
-    var date: String
-    var time: String
-    var type: String
-    var status: String
-    var color: Color
-    var imageURL: String
-    var reason : String
-    
-     
-    @State private var isShowingImage = false
-    
-    var body: some View {
-        HStack {
-            Text(date).font(.caption).padding(.leading, 10).frame(width: 90)
-            if (type == "IN" || type == "OUT"){
-                Text(time).font(.caption).bold().padding(.leading, 10).frame(width: 70)
-            } else {
-                HStack(){
-                    Text(reason).font(.caption).bold().padding(.leading, 10).frame(width: 130)
-                    Spacer()
-                }
-                
-            }
-            
-            Text(type)
-                .font(.caption2.bold())
-                .foregroundColor(.white)
-                .frame(width: 50, height: 30)
-                .background(color)
-                .cornerRadius(4)
-                .padding(.leading, 10)
-            
-            VStack(alignment: .leading) {
-                if (type == "IN" || type == "OUT"){
-                    Text(status).font(.caption)
-                } else {
-                    Text("   ").font(.caption)
-                }
-            }.padding(.leading, 10)
-            
-            Spacer()
-            
-             
-            Button(action: {
-                print(imageURL)
-                if !imageURL.isEmpty {
-                    isShowingImage = true
-                }
-            }){
-                Image(systemName: "photo.fill")
-                    .foregroundColor(imageURL.isEmpty ? .gray.opacity(0.3) : .gray)
-            }
-            .padding(.trailing, 10)
-        }
-        .padding(.vertical, 4)
-        
-        
-        .sheet(isPresented: $isShowingImage) {
-            ImageView(imageUrl: imageURL)
-        }
     }
 }
 

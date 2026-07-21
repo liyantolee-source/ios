@@ -1,7 +1,9 @@
 import SwiftUI
-import UIKit
+import AVFoundation
+import Vision
 
-struct CameraPicker: UIViewControllerRepresentable {
+
+struct CameraPickerfile: UIViewControllerRepresentable {
     var onImageCaptured: (Data) -> Void
     @Environment(\.presentationMode) var presentationMode
 
@@ -27,8 +29,8 @@ struct CameraPicker: UIViewControllerRepresentable {
     }
 
     class Coordinator: NSObject, UINavigationControllerDelegate, UIImagePickerControllerDelegate {
-        let parent: CameraPicker
-        init(_ parent: CameraPicker) { self.parent = parent }
+        let parent: CameraPickerfile
+        init(_ parent: CameraPickerfile) { self.parent = parent }
 
         func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
             if let uiImage = info[.originalImage] as? UIImage {
@@ -57,5 +59,6 @@ struct CameraPicker: UIViewControllerRepresentable {
     }
 
 }
+
 
 
