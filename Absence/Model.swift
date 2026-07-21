@@ -49,6 +49,7 @@ struct DataAbsen : Codable {
     let absence_oin : String
     let absence_oout : String
     let absence_image : String
+    let dateabsen : String
 }
 
 struct DataHistory:  Identifiable {
@@ -60,4 +61,5 @@ struct DataHistory:  Identifiable {
     let status : String
     let image : String
     let reason : String
+    let dateabsen : String
 }
